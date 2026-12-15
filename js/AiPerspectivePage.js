@@ -87,15 +87,21 @@ class AiPerspectivePage {
     ]);
   }
 
+  getAssetImageUrl(fileName) {
+    const isGh = typeof window !== 'undefined' && window.location && window.location.hostname.endsWith('.github.io');
+    const acct = isGh ? window.location.hostname.split('.')[0] : 'karmatics';
+    return (isGh ? `https://${acct}.github.io/Assets/images/` : '/Assets/images/') + fileName;
+  }
+
   buildDallEComparisonGrid() {
     return makeElement('div', { className: 'quora-dalle-grid' }, [
       this.buildImageCard(
-        'images/compareDallE_1.webp', 
+        this.getAssetImageUrl('compareDallE_1.webp'), 
         'Prompt Comparisons: Group A', 
         'Group A prompts (glass dog, winged unicorn dog, robot hand). Left column shows mid-2022 outputs; right column shows late-2023 outputs.'
       ),
       this.buildImageCard(
-        'images/compareDallE_2.webp', 
+        this.getAssetImageUrl('compareDallE_2.webp'), 
         'Prompt Comparisons: Group B', 
         'Group B prompts (cyborg pianist, ceramic elephant). Left column shows mid-2022 outputs; right column shows late-2023 outputs.'
       )
@@ -104,9 +110,9 @@ class AiPerspectivePage {
 
   buildCarReflectionGrid() {
     return makeElement('div', { className: 'quora-car-grid' }, [
-      this.buildImageCard('images/carOriginal.webp', 'Original Red Car', 'Input: Photo of classic car'),
-      this.buildImageCard('images/carStreetArt.png', 'Street Art Swap', 'Reflections painted on metallic body with coherent light transport'),
-      this.buildImageCard('images/carMossy.png', 'Forest Moss Swap', 'Completely transformed forest environment')
+      this.buildImageCard(this.getAssetImageUrl('carOriginal.webp'), 'Original Red Car', 'Input: Photo of classic car'),
+      this.buildImageCard(this.getAssetImageUrl('carStreetArt.png'), 'Street Art Swap', 'Reflections painted on metallic body with coherent light transport'),
+      this.buildImageCard(this.getAssetImageUrl('carMossy.png'), 'Forest Moss Swap', 'Completely transformed forest environment')
     ]);
   }
 
@@ -125,7 +131,7 @@ class AiPerspectivePage {
     stream.appendChild(makeElement('p', { className: 'quora-paragraph' }, 
       "Look at what AI can do with de-aging. Doing this with traditional 3D rendering is incredibly hard, expensive, and always looks slightly wrong and creepy. Today, AI does it without missing a beat for next to nothing."
     ));
-    stream.appendChild(this.buildImageCard('images/starWarsDeAging.webp', 'Luke, Leia, and Lando Young Again', 'Young faces synthesized without spending millions on studio rendering.'));
+    stream.appendChild(this.buildImageCard(this.getAssetImageUrl('starWarsDeAging.webp'), 'Luke, Leia, and Lando Young Again', 'Young faces synthesized without spending millions on studio rendering.'));
 
     stream.appendChild(makeElement('h2', { className: 'quora-section-title' }, '2. Mapping the Exponential Curve'));
     stream.appendChild(this.buildDallEComparisonGrid());
@@ -134,7 +140,7 @@ class AiPerspectivePage {
     stream.appendChild(this.buildCarReflectionGrid());
 
     stream.appendChild(makeElement('h2', { className: 'quora-section-title' }, '4. True Spatial Coherence'));
-    stream.appendChild(this.buildImageCard('images/housePhotoAndIllustration.webp', 'Houses Reconstructed as Line Drawing', 'From a single photographic input, the model projects a line drawing from a completely new virtual perspective angle.'));
+    stream.appendChild(this.buildImageCard(this.getAssetImageUrl('housePhotoAndIllustration.webp'), 'Houses Reconstructed as Line Drawing', 'From a single photographic input, the model projects a line drawing from a completely new virtual perspective angle.'));
 
     stream.appendChild(makeElement('h2', { className: 'quora-section-title' }, '5. Connecting the Dots'));
     stream.appendChild(makeElement('p', { className: 'quora-paragraph font-bold text-emerald-400' }, 

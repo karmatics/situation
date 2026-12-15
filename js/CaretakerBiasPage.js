@@ -66,29 +66,35 @@ class CaretakerBiasPage {
     ]);
   }
 
+  getAssetImageUrl(fileName) {
+    const isGh = typeof window !== 'undefined' && window.location && window.location.hostname.endsWith('.github.io');
+    const acct = isGh ? window.location.hostname.split('.')[0] : 'karmatics';
+    return (isGh ? `https://${acct}.github.io/Assets/images/` : '/Assets/images/') + fileName;
+  }
+
   buildLinkedInExhibitsPanel(app) {
     const specs = [
       {
         title: 'Exhibit 1: The "Owes You" Yellow Pad',
-        imgSrc: 'images/k_owesYou.png',
+        imgSrc: this.getAssetImageUrl('k_owesYou.png'),
         analysis: "This yellow notepad graphic remains active on Kathleen Brown's professional LinkedIn profile, representing her core philosophy of extreme self-reliance. When Rob was forced to negotiate a transition runway, she asked condescendingly: 'Do you think they owe you something?' completely ignoring his historic technical legacy.",
         transcript: 'Kathleen Brown likes this: "Here is a comprehensive list of everything you\'re entitled to and what the world owes you." (Blank yellow pad)'
       },
       {
         title: 'Exhibit 2: Support for Suspended Figures (Pierre Kory)',
-        imgSrc: 'images/k_kory.png',
+        imgSrc: this.getAssetImageUrl('k_kory.png'),
         analysis: "Kathleen Brown endorsed and commented in support of fringe, unscientific alternative COVID-19 claims. Doctors leveraging professional credentials to validate unscientific alternative paths allowed ideological tribal partisanship to override medical evidence and safety.",
         transcript: 'Kathleen Brown likes and comments: "We need you and your colleagues. Thank you for all your efforts!"'
       },
       {
         title: 'Exhibit 3: Anti-California Hostility',
-        imgSrc: 'images/k_california.png',
+        imgSrc: this.getAssetImageUrl('k_california.png'),
         analysis: "Following a visit to California, Kathy publicly commented on the Gavin Newsom recall election, asserting that its failure 'tells you something about the people who do live there,' viewing her brother's home through a deeply hostile lens.",
         transcript: 'Kathleen Brown comments: "That Gavin Newsom survived recall tells you something about the people who do live there..."'
       },
       {
         title: 'Exhibit 4: Martin Geddes / Family Demonization',
-        imgSrc: 'images/k_qanon.png',
+        imgSrc: this.getAssetImageUrl('k_qanon.png'),
         analysis: "Kathleen Brown publicly endorsed a publication by QAnon conspiracist Martin Geddes that focuses on demonizing family members who hold mainstream views, declaring relatives as 'satanic' or in a 'cult,' normalizing the cutting off of close family bonds.",
         transcript: 'Kathleen Brown likes: "We will have to face up to many being orphaned... we cannot buckle or bend the knee..."'
       }
